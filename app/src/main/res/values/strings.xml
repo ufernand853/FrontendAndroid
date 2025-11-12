@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Monitor de Dispositivos</string>
+    <string name="fetch_devices">Cargar Dispositivos</string>
+    <string name="api_base_url">http://192.168.24.52:5000/api/</string>
+    <string-array name="status_options">
+        <item>Activo</item>
+        <item>Inactivo</item>
+        <item>Error</item>
+    </string-array>
+</resources>

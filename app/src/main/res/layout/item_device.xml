@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="8dp"
+    android:background="@drawable/device_item_back_rounded"
+    android:layout_marginBottom="8dp">
+
+    <TextView
+        android:id="@+id/tvDeviceName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Device Name"
+        android:textSize="18sp"
+        android:textColor="@android:color/black"
+        android:drawableEnd="@drawable/baseline_adb_36"
+        android:fontFamily="sans-serif-medium" />
+
+    <TextView
+        android:id="@+id/tvDeviceStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Status"
+        android:textSize="14sp"
+        android:textColor="@android:color/black"
+        android:drawableEnd="@drawable/ic_android_green_24dp"
+        android:layout_marginTop="4dp" />
+
+    <TextView
+        android:id="@+id/tvBatteryStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Battery Status"
+        android:textSize="14sp"
+        android:textColor="@android:color/black"
+        android:drawableEnd="@drawable/baseline_battery_dining_green_24"
+        android:layout_marginTop="4dp" />
+
+    <TextView
+        android:id="@+id/tvConnectionStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Connection Status"
+        android:textSize="14sp"
+        android:textColor="@android:color/black"
+        android:drawableEnd="@drawable/baseline_link_inclusive_green_24"
+        android:layout_marginTop="4dp" />
+
+    <TextView
+        android:id="@+id/tvFiredStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Fired Status"
+        android:textSize="14sp"
+        android:textColor="@android:color/black"
+        android:drawableEnd="@drawable/baseline_add_alert_green_24"
+        android:layout_marginTop="4dp" />
+    <Button
+        android:id="@+id/btnVerCambios"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Ver Cambios"
+        android:textColor="@android:color/white"
+        android:background="@color/azul" />
+
+</LinearLayout>
