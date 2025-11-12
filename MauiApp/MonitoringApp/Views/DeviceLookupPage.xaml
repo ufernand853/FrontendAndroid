@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:MonitoringApp.Converters"
+             x:Class="MonitoringApp.Views.DeviceLookupPage"
+             Title="Dispositivos">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:StringNotNullOrEmptyConverter x:Key="StringNotNullOrEmptyConverter" />
+            <converters:BooleanToTextConverter x:Key="BooleanToTextConverter" />
+            <converters:TriggerToBackgroundConverter x:Key="TriggerToBackgroundConverter" />
+            <Style x:Key="StatusLabelStyle" TargetType="Label">
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="Margin" Value="0,4" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*" Padding="16" RowSpacing="12">
+        <HorizontalStackLayout Grid.Row="0" Spacing="8">
+            <Entry Placeholder="Código de institución"
+                   Text="{Binding InstitutionCode}" />
+            <Button Text="Buscar"
+                    Command="{Binding SearchCommand}" />
+        </HorizontalStackLayout>
+
+        <Label Grid.Row="1"
+               Text="{Binding InstitutionName}"
+               FontSize="18"
+               FontAttributes="Bold"
+               IsVisible="{Binding InstitutionName, Converter={StaticResource StringNotNullOrEmptyConverter}}" />
+
+        <Label Grid.Row="2"
+               Text="{Binding ErrorMessage}"
+               TextColor="Red"
+               IsVisible="{Binding ErrorMessage, Converter={StaticResource StringNotNullOrEmptyConverter}}" />
+
+        <ActivityIndicator Grid.Row="3"
+                           IsRunning="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}" />
+
+        <CollectionView Grid.Row="4"
+                        ItemsSource="{Binding Devices}"
+                        SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="16" Margin="0,8" HasShadow="True" CornerRadius="12"
+                           BackgroundColor="{Binding Trigger, Converter={StaticResource TriggerToBackgroundConverter}}">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding Location, StringFormat='Paciente: {0}'}"
+                                   FontSize="18"
+                                   FontAttributes="Bold" />
+                            <Label Style="{StaticResource StatusLabelStyle}">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="Sensor humedad: " />
+                                        <Span Text="{Binding Data, Converter={StaticResource BooleanToTextConverter}, ConverterParameter='Conectado;Desconectado'}" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                            <Label Style="{StaticResource StatusLabelStyle}">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="Batería: " />
+                                        <Span Text="{Binding Battery, Converter={StaticResource BooleanToTextConverter}, ConverterParameter='Normal;Baja'}" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                            <Label Style="{StaticResource StatusLabelStyle}">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="Estado dispositivo: " />
+                                        <Span Text="{Binding Error, Converter={StaticResource BooleanToTextConverter}, ConverterParameter='Conectado;Desconectado'}" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                            <Label Style="{StaticResource StatusLabelStyle}">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="Estado umbral: " />
+                                        <Span Text="{Binding Trigger, Converter={StaticResource BooleanToTextConverter}, ConverterParameter='Disparado;Normal'}" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                            <Button Text="Ver historial"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ShowChangeLogCommand}"
+                                    CommandParameter="{Binding .}" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
